@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Store Marketing | Honest Software, AI &amp; Web Hosting Reviews</title>
-  <meta name="description" content="Independent reviews, side-by-side comparisons, and verified deals on top web hosting, AI tools, and digital marketing software worldwide." />
+  <title>Digital Store Marketing | Curated SaaS, AI &amp; Cloud Software Aggregator</title>
+  <meta name="description" content="Filter and compare the best SaaS, AI, web hosting, and security tools by budget, free plan, and business goal. Independent reviews for global creators and teams." />
   <style>
     :root {
       --primary: #1d4ed8;
       --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
       --accent: #059669;
+      --accent-light: #ecfdf5;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -24,143 +28,269 @@
       line-height: 1.6;
     }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-    /* Top Disclosure Bar */
+    /* Top FTC Affiliate Disclosure Bar */
     .disclosure-bar {
-      background: #eff6ff;
-      border-bottom: 1px solid #bfdbfe;
-      font-size: 0.82rem;
-      color: #1e40af;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.8rem;
       padding: 8px 20px;
       text-align: center;
+      border-bottom: 1px solid #1e293b;
     }
+    .disclosure-bar strong { color: #ffffff; }
 
-    /* Header */
+    /* Sticky Header */
     header {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 100;
     }
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       height: 68px;
+      gap: 16px;
     }
     .logo {
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-weight: 800;
     }
     .logo span { color: var(--text); }
-    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
     .nav-links a:hover { color: var(--primary); }
+    .nav-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--primary); color: #ffffff; }
 
-    /* Hero */
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: radial-gradient(circle at top right, #1e40af 0%, #0f172a 65%);
       color: #ffffff;
-      padding: 72px 20px;
+      padding: 64px 20px 76px;
       text-align: center;
     }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.14);
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      color: #e2e8f0;
     }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
       font-weight: 800;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto 16px;
       line-height: 1.15;
+      letter-spacing: -0.02em;
     }
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: #cbd5e1;
-      max-width: 640px;
-      margin: 0 auto 28px;
+      max-width: 660px;
+      margin: 0 auto 30px;
     }
-    .hero-cta {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      padding: 14px 28px;
-      border-radius: 8px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .hero-cta:hover { opacity: 0.92; transform: translateY(-1px); }
-
-    /* Filter Tabs */
-    .section { padding: 56px 0; }
-    .section-header { text-align: center; margin-bottom: 32px; }
-    .section-header h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
-    .section-header p { color: var(--muted); }
-    .filters {
+    .hero-stats {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
+      gap: 28px;
+      margin-top: 28px;
+      font-size: 0.88rem;
+      color: #94a3b8;
     }
-    .filter-btn {
+    .hero-stats strong { color: #ffffff; font-size: 1rem; }
+
+    /* Interactive Smart Matcher Bar */
+    .matcher-card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: -38px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 20;
+    }
+    .matcher-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .input-group { display: flex; flex-direction: column; gap: 5px; }
+    .input-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
+    }
+    .control {
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 0.94rem;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+    }
+    .control:focus { border-color: var(--primary); background: #ffffff; }
+
+    /* Quick Use-Case Chips */
+    .chip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      color: #334155;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); color: #ffffff; }
+    .results-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
-    /* Product Grid */
+    /* Tool Grid */
+    .section { padding: 48px 0; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 24px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+    .card.featured { border: 2px solid var(--primary); }
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
     .tag {
-      background: #eff6ff;
+      background: var(--primary-light);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
       text-transform: uppercase;
     }
-    .rating { font-weight: 700; font-size: 0.9rem; color: #d97706; }
-    .card h3 { font-size: 1.3rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
-    .pros { list-style: none; margin-bottom: 20px; font-size: 0.9rem; }
-    .pros li { margin-bottom: 6px; color: #334155; }
-    .pros li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+    .tag-free {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+    .rating { font-weight: 800; font-size: 0.88rem; color: #d97706; white-space: nowrap; }
+    .card h3 { font-size: 1.28rem; margin-bottom: 6px; }
+    .best-for {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
+    .pros { list-style: none; margin-bottom: 20px; font-size: 0.89rem; }
+    .pros li { margin-bottom: 7px; color: #334155; padding-left: 20px; position: relative; }
+    .pros li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
     .card-footer {
       border-top: 1px solid var(--border);
       padding-top: 16px;
@@ -169,53 +299,86 @@
       align-items: center;
       gap: 12px;
     }
-    .price { font-size: 0.88rem; color: var(--muted); }
-    .price strong { display: block; font-size: 1.05rem; color: var(--text); }
+    .price { font-size: 0.82rem; color: var(--muted); }
+    .price strong { display: block; font-size: 1.1rem; color: var(--text); }
     .btn {
       background: var(--primary);
       color: #ffffff;
       font-weight: 700;
       font-size: 0.9rem;
       padding: 11px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       text-align: center;
       white-space: nowrap;
+      transition: background 0.15s ease;
     }
     .btn:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); }
+    .btn-accent:hover { background: #047857; }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 48px 20px;
+    }
+    .empty-state h3 { margin-bottom: 8px; }
+    .empty-state p { color: var(--muted); margin-bottom: 16px; }
 
     /* Comparison Table */
+    .section-header { text-align: center; margin-bottom: 28px; }
+    .section-header h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
+    .section-header p { color: var(--muted); max-width: 620px; margin: 0 auto; }
     .table-wrap {
       overflow-x: auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
-    th { background: #f1f5f9; font-weight: 700; }
+    th, td { padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--text); }
     tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
 
-    /* Trust / Methodology */
+    /* Editorial Trust Section */
     .trust-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
     .trust-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 24px;
     }
-    .trust-box h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary-dark); }
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .trust-box h4 { font-size: 1.05rem; margin-bottom: 6px; }
     .trust-box p { font-size: 0.9rem; color: var(--muted); }
 
     /* Footer */
     footer {
       background: #0f172a;
       color: #94a3b8;
-      padding: 48px 20px 32px;
+      padding: 52px 20px 32px;
       font-size: 0.88rem;
+      margin-top: 24px;
     }
     .footer-grid {
       display: grid;
@@ -226,6 +389,7 @@
     footer h4 { color: #ffffff; margin-bottom: 12px; font-size: 1rem; }
     footer ul { list-style: none; }
     footer li { margin-bottom: 8px; }
+    footer a:hover { color: #ffffff; }
     .copyright {
       border-top: 1px solid #1e293b;
       padding-top: 20px;
@@ -233,69 +397,153 @@
       font-size: 0.82rem;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 860px) {
+      .matcher-top { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Mandatory Global Affiliate Disclosure -->
+  <!-- Top FTC Affiliate Disclosure Bar -->
   <div class="disclosure-bar">
-    <strong>Affiliate Disclosure:</strong> Digital Store Marketing is reader-supported. When you buy through links on our site, we may earn an affiliate commission at zero extra cost to you.
+    <strong>Transparency Notice:</strong> Digital Store Marketing is independently operated. We may earn an affiliate commission when you sign up through our partner links, at zero extra cost to you.
   </div>
 
-  <!-- Navigation -->
+  <!-- Sticky Header -->
   <header>
     <div class="container nav">
-      <a href="#" class="logo">DigitalStore<span>Marketing</span></a>
+      <a href="#" class="logo">
+        <span class="logo-badge">DSM</span>
+        DigitalStore<span>Marketing</span>
+      </a>
       <nav class="nav-links">
-        <a href="#tools">Top Tools</a>
-        <a href="#compare">Compare</a>
-        <a href="#methodology">How We Test</a>
-        <a href="#disclosure">Disclosure</a>
+        <a href="#finder">Tool Finder</a>
+        <a href="#compare">Side-by-Side Table</a>
+        <a href="#standards">Review Standards</a>
+        <a href="#disclosure">Affiliate Disclosure</a>
       </nav>
+      <a href="#finder" class="nav-btn" id="freePlansJump">Filter Free Plans ↓</a>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">Updated for 2026 &middot; Independent Software &amp; SaaS Reviews</div>
-      <h1>Build &amp; Scale Your Online Business With Proven Digital Tools</h1>
-      <p>We test, benchmark, and compare global web hosting, AI writing assistants, email marketing platforms, and productivity software so you only pay for tools that deliver ROI.</p>
-      <a href="#tools" class="hero-cta">Explore Top-Rated Tools ↓</a>
+      <div class="hero-pill">
+        <span class="dot"></span>
+        Updated December 2026 &bull; Curated Global SaaS, AI &amp; Cloud Directory
+      </div>
+      <h1>Find the Exact Software Tool for Your Budget &amp; Business Goal</h1>
+      <p>Skip hours of guesswork. Filter vetted SaaS platforms, AI builders, cloud hosting, and security tools by free plans, trial length, and real-world use case.</p>
+      <div class="hero-stats">
+        <div><strong>100% Verified</strong> Official Links</div>
+        <div><strong>$0 Free-Tier</strong> Filters Included</div>
+        <div><strong>2026 Pricing</strong> &amp; Trials Audited</div>
+      </div>
     </div>
   </section>
 
-  <!-- Featured Affiliate Tools -->
-  <section id="tools" class="section">
+  <!-- Interactive Smart Matcher Bar -->
+  <div class="container" id="finder">
+    <div class="matcher-card">
+      <div class="matcher-top">
+        <div class="input-group">
+          <label for="searchInput">Search Software, Feature, or Use Case</label>
+          <input type="text" id="searchInput" class="control" placeholder="e.g., hosting, funnel, SEO, VPN, AI..." />
+        </div>
+        <div class="input-group">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect" class="control">
+            <option value="all">All Categories</option>
+            <option value="funnels">Funnels &amp; Email Marketing</option>
+            <option value="hosting">Cloud &amp; Web Hosting</option>
+            <option value="ai">AI Builders &amp; Productivity</option>
+            <option value="seo">SEO &amp; Growth</option>
+            <option value="security">Security &amp; Privacy (VPN)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="pricingSelect">Pricing / Trial Model</label>
+          <select id="pricingSelect" class="control">
+            <option value="all">Any Pricing Model</option>
+            <option value="free">Free Forever Plan ($0)</option>
+            <option value="trial">Free Trial Available</option>
+            <option value="budget">Budget ($2 – $15 / mo)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="sortSelect">Sort Results</label>
+          <select id="sortSelect" class="control">
+            <option value="featured">Editor's Top Pick</option>
+            <option value="price-asc">Starting Price: Low → High</option>
+            <option value="rating-desc">Highest User Rating</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <div class="chips">
+          <span class="chip-label">Quick Filters:</span>
+          <button type="button" class="chip active" data-tag="all">All Tools</button>
+          <button type="button" class="chip" data-tag="free">$0 Free Forever</button>
+          <button type="button" class="chip" data-tag="beginners">Best for Beginners</button>
+          <button type="button" class="chip" data-tag="agencies">Freelancers &amp; Agencies</button>
+          <button type="button" class="chip" data-tag="remote">Remote Work &amp; Privacy</button>
+        </div>
+        <div class="results-meta">
+          <span id="resultsCount">Showing 6 of 6 curated tools</span>
+          <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tool Grid -->
+  <section class="section">
     <div class="container">
-      <div class="section-header">
-        <h2>Editor's Choice Digital Tools</h2>
-        <p>Filter by category and replace the placeholder links with your verified affiliate URLs.</p>
-      </div>
-
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">All Categories</button>
-        <button class="filter-btn" data-filter="hosting">Web Hosting</button>
-        <button class="filter-btn" data-filter="ai">AI &amp; Content</button>
-        <button class="filter-btn" data-filter="marketing">Email &amp; SEO</button>
-      </div>
-
-      <div class="grid" id="product-grid">
+      <div class="grid" id="toolGrid">
         <!-- Card 1 -->
-        <article class="card" data-category="hosting">
+        <article class="card featured" data-category="funnels" data-pricing="free" data-tags="free beginners agencies" data-price="0" data-rating="4.9" data-featured="1">
+          <span class="ribbon">Editor's #1 Pick</span>
           <div>
             <div class="card-top">
-              <span class="tag">Web Hosting</span>
+              <div class="badges">
+                <span class="tag">Funnels &amp; Email</span>
+                <span class="tag tag-free">$0 Free Plan</span>
+              </div>
+              <span class="rating">★ 4.9 / 5</span>
+            </div>
+            <h3>Systeme.io All-in-One Funnel</h3>
+            <div class="best-for">Best for: Creators, solo founders &amp; digital products</div>
+            <p>Build sales funnels, automated email sequences, online courses, and checkout pages from one simple dashboard.</p>
+            <ul class="pros">
+              <li>Free forever plan up to 2,000 email contacts</li>
+              <li>Unlimited email sends &amp; built-in affiliate tracking</li>
+              <li>Zero transaction fees on your digital sales</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price">Free Forever<strong>$0 / mo</strong></div>
+            <a href="https://YOUR-AFFILIATE-LINK-SYSTEME.com" target="_blank" rel="nofollow sponsored noopener" class="btn btn-accent">Start Free →</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" data-category="hosting" data-pricing="budget" data-tags="beginners agencies" data-price="2.99" data-rating="4.9" data-featured="2">
+          <div>
+            <div class="card-top">
+              <div class="badges">
+                <span class="tag">Web Hosting</span>
+              </div>
               <span class="rating">★ 4.9 / 5</span>
             </div>
             <h3>Hostinger Cloud &amp; WordPress</h3>
-            <p>Fast NVMe cloud hosting with global data centers, free domain registration, and beginner-friendly setup.</p>
+            <div class="best-for">Best for: Fast business websites &amp; WordPress blogs</div>
+            <p>NVMe SSD cloud hosting with global data centers, LiteSpeed caching, free domain registration, and beginner setup.</p>
             <ul class="pros">
-              <li>99.9% uptime with LiteSpeed caching</li>
-              <li>Free SSL, CDN, and weekly backups</li>
+              <li>99.9% uptime guarantee &amp; global CDN</li>
+              <li>Free SSL certificate &amp; weekly backups</li>
               <li>30-day money-back guarantee</li>
             </ul>
           </div>
@@ -305,15 +553,42 @@
           </div>
         </article>
 
-        <!-- Card 2 -->
-        <article class="card" data-category="ai">
+        <!-- Card 3 -->
+        <article class="card" data-category="security" data-pricing="budget" data-tags="remote beginners" data-price="3.39" data-rating="4.8" data-featured="3">
           <div>
             <div class="card-top">
-              <span class="tag">AI &amp; Content</span>
+              <div class="badges">
+                <span class="tag">Security &amp; VPN</span>
+              </div>
+              <span class="rating">★ 4.8 / 5</span>
+            </div>
+            <h3>NordVPN Threat Protection</h3>
+            <div class="best-for">Best for: Remote workers, freelancers &amp; public Wi-Fi</div>
+            <p>Encrypted high-speed VPN with built-in tracker blocking, malware scanning, and 6,000+ global servers.</p>
+            <ul class="pros">
+              <li>Audited no-logs privacy policy</li>
+              <li>Protects up to 10 devices on one plan</li>
+              <li>30-day risk-free refund policy</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price">Starting at<strong>$3.39 / mo</strong></div>
+            <a href="https://YOUR-AFFILIATE-LINK-NORDVPN.com" target="_blank" rel="nofollow sponsored noopener" class="btn">Get Offer →</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" data-category="ai" data-pricing="trial" data-tags="beginners agencies" data-price="39" data-rating="4.8" data-featured="4">
+          <div>
+            <div class="card-top">
+              <div class="badges">
+                <span class="tag">AI &amp; Productivity</span>
+              </div>
               <span class="rating">★ 4.8 / 5</span>
             </div>
             <h3>Jasper AI Marketing Suite</h3>
-            <p>Enterprise-grade AI copywriting trained for high-converting landing pages, ad campaigns, and SEO blog workflows.</p>
+            <div class="best-for">Best for: Marketing teams, ad copy &amp; brand voice</div>
+            <p>AI copywriting platform designed for landing pages, email campaigns, and consistent multi-channel brand content.</p>
             <ul class="pros">
               <li>Custom brand voice &amp; style memory</li>
               <li>Built-in SEO &amp; plagiarism checks</li>
@@ -321,52 +596,65 @@
             </ul>
           </div>
           <div class="card-footer">
-            <div class="price">Starting at<strong>$39 / mo</strong></div>
+            <div class="price">7-Day Free Trial<strong>$39 / mo</strong></div>
             <a href="https://YOUR-AFFILIATE-LINK-JASPER.com" target="_blank" rel="nofollow sponsored noopener" class="btn">Try Free →</a>
           </div>
         </article>
 
-        <!-- Card 3 -->
-        <article class="card" data-category="marketing">
+        <!-- Card 5 -->
+        <article class="card" data-category="ai" data-pricing="free" data-tags="free beginners remote agencies" data-price="0" data-rating="4.8" data-featured="5">
           <div>
             <div class="card-top">
-              <span class="tag">Email &amp; SEO</span>
-              <span class="rating">★ 4.9 / 5</span>
+              <div class="badges">
+                <span class="tag">AI &amp; Productivity</span>
+                <span class="tag tag-free">$0 Free Plan</span>
+              </div>
+              <span class="rating">★ 4.8 / 5</span>
             </div>
-            <h3>Systeme.io All-in-One Funnel</h3>
-            <p>Launch sales funnels, automated email sequences, and digital product checkouts without stitching 5 tools together.</p>
+            <h3>Notion Workspace &amp; AI</h3>
+            <div class="best-for">Best for: Project wikis, SOPs &amp; client portals</div>
+            <p>All-in-one workspace combining docs, databases, task boards, and optional AI summarization for solo creators and teams.</p>
             <ul class="pros">
-              <li>Free forever plan up to 2,000 contacts</li>
-              <li>Unlimited email sends &amp; built-in affiliate tracking</li>
-              <li>Zero transaction fees on digital sales</li>
+              <li>Generous free plan for individuals</li>
+              <li>Thousands of ready-made business templates</li>
+              <li>Real-time team &amp; client collaboration</li>
             </ul>
           </div>
           <div class="card-footer">
             <div class="price">Free Plan<strong>$0 / mo</strong></div>
-            <a href="https://YOUR-AFFILIATE-LINK-SYSTEME.com" target="_blank" rel="nofollow sponsored noopener" class="btn">Start Free →</a>
+            <a href="https://YOUR-AFFILIATE-LINK-NOTION.com" target="_blank" rel="nofollow sponsored noopener" class="btn btn-accent">Start Free →</a>
           </div>
         </article>
 
-        <!-- Card 4 -->
-        <article class="card" data-category="marketing">
+        <!-- Card 6 -->
+        <article class="card" data-category="seo" data-pricing="trial" data-tags="agencies" data-price="139.95" data-rating="4.7" data-featured="6">
           <div>
             <div class="card-top">
-              <span class="tag">Email &amp; SEO</span>
+              <div class="badges">
+                <span class="tag">SEO &amp; Growth</span>
+              </div>
               <span class="rating">★ 4.7 / 5</span>
             </div>
             <h3>Semrush SEO &amp; Market Research</h3>
-            <p>Discover low-competition keywords, audit competitor backlinks, and track global search rankings daily.</p>
+            <div class="best-for">Best for: SEO agencies, bloggers &amp; competitor audits</div>
+            <p>Uncover low-competition keywords, audit backlink profiles, and track search rankings across 140+ countries.</p>
             <ul class="pros">
-              <li>25B+ keyword database across 140+ countries</li>
-              <li>Site audit &amp; on-page SEO checker</li>
+              <li>25B+ keyword research database</li>
+              <li>Technical site audit &amp; on-page SEO checker</li>
               <li>Extended free trial via partner link</li>
             </ul>
           </div>
           <div class="card-footer">
-            <div class="price">Free Trial<strong>14 Days Free</strong></div>
+            <div class="price">14-Day Free Trial<strong>$139.95 / mo</strong></div>
             <a href="https://YOUR-AFFILIATE-LINK-SEMRUSH.com" target="_blank" rel="nofollow sponsored noopener" class="btn">Get Trial →</a>
           </div>
         </article>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <h3>No tools match those exact filters</h3>
+        <p>Try clearing your search term or switching back to "All Categories" to view all curated platforms.</p>
+        <button type="button" class="btn" id="emptyResetBtn">Reset All Filters</button>
       </div>
     </div>
   </section>
@@ -375,49 +663,62 @@
   <section id="compare" class="section" style="padding-top: 0;">
     <div class="container">
       <div class="section-header">
-        <h2>Side-by-Side Comparison</h2>
-        <p>Compare entry pricing, free trials, and best use cases at a glance.</p>
+        <h2>Side-by-Side Comparison Table</h2>
+        <p>Quickly compare pricing models, free tiers, and ideal use cases across our top picks.</p>
       </div>
-
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Platform</th>
-              <th>Best For</th>
-              <th>Free Tier / Trial</th>
+              <th>Category</th>
+              <th>Free Plan / Trial</th>
               <th>Starting Price</th>
               <th>Action</th>
             </tr>
           </thead>
           <tbody>
             <tr>
+              <td><strong>Systeme.io</strong></td>
+              <td>Funnels &amp; Email Marketing</td>
+              <td>Free Forever (2,000 contacts)</td>
+              <td>$0 / mo</td>
+              <td><a href="https://YOUR-AFFILIATE-LINK-SYSTEME.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Start Free →</a></td>
+            </tr>
+            <tr>
               <td><strong>Hostinger</strong></td>
-              <td>Fast WordPress &amp; Business Sites</td>
-              <td>30-Day Refund Guarantee</td>
+              <td>Cloud &amp; Web Hosting</td>
+              <td>30-Day Money-Back Guarantee</td>
               <td>$2.99 / mo</td>
               <td><a href="https://YOUR-AFFILIATE-LINK-HOSTINGER.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
             </tr>
             <tr>
-              <td><strong>Systeme.io</strong></td>
-              <td>Funnels, Courses &amp; Email Marketing</td>
-              <td>Free Forever (2,000 contacts)</td>
+              <td><strong>NordVPN</strong></td>
+              <td>Security &amp; Privacy (VPN)</td>
+              <td>30-Day Money-Back Guarantee</td>
+              <td>$3.39 / mo</td>
+              <td><a href="https://YOUR-AFFILIATE-LINK-NORDVPN.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Notion</strong></td>
+              <td>AI Builders &amp; Productivity</td>
+              <td>Free Forever (Individual)</td>
               <td>$0 / mo</td>
-              <td><a href="https://YOUR-AFFILIATE-LINK-SYSTEME.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
+              <td><a href="https://YOUR-AFFILIATE-LINK-NOTION.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Start Free →</a></td>
             </tr>
             <tr>
               <td><strong>Jasper AI</strong></td>
-              <td>Marketing Copy &amp; Brand Content</td>
+              <td>AI Builders &amp; Productivity</td>
               <td>7-Day Free Trial</td>
               <td>$39 / mo</td>
-              <td><a href="https://YOUR-AFFILIATE-LINK-JASPER.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
+              <td><a href="https://YOUR-AFFILIATE-LINK-JASPER.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Try Free →</a></td>
             </tr>
             <tr>
               <td><strong>Semrush</strong></td>
-              <td>Keyword Research &amp; Competitor SEO</td>
-              <td>14-Day Pro Trial</td>
+              <td>SEO &amp; Growth</td>
+              <td>14-Day Free Trial</td>
               <td>$139.95 / mo</td>
-              <td><a href="https://YOUR-AFFILIATE-LINK-SEMRUSH.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
+              <td><a href="https://YOUR-AFFILIATE-LINK-SEMRUSH.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Get Trial →</a></td>
             </tr>
           </tbody>
         </table>
@@ -425,26 +726,28 @@
     </div>
   </section>
 
-  <!-- Trust / Methodology -->
-  <section id="methodology" class="section" style="padding-top: 0;">
+  <!-- Editorial Trust Section -->
+  <section id="standards" class="section" style="padding-top: 0;">
     <div class="container">
       <div class="section-header">
-        <h2>Why Readers Trust Digital Store Marketing</h2>
-        <p>Our editorial standards keep every recommendation transparent and unbiased.</p>
+        <h2>Our Review Standards</h2>
+        <p>Every tool listed in our directory is evaluated against transparent criteria before publication.</p>
       </div>
-
       <div class="trust-grid">
         <div class="trust-box">
-          <h4>1. Hands-On Testing</h4>
-          <p>We evaluate onboarding speed, real-world uptime, customer support response times, and hidden renewal fees before listing any product.</p>
+          <div class="trust-icon">01</div>
+          <h4>Verified Official Links</h4>
+          <p>We link directly to official vendor pages and mark every partner referral with <code>rel="nofollow sponsored"</code>.</p>
         </div>
         <div class="trust-box">
-          <h4>2. Transparent Pricing</h4>
-          <p>We clearly highlight free plans, trial lengths, and renewal rates so you never get surprised by fine print.</p>
+          <div class="trust-icon">02</div>
+          <h4>Transparent Pricing &amp; Trials</h4>
+          <p>Free tiers, trial durations, and entry pricing are surfaced upfront so you can compare total cost before signing up.</p>
         </div>
         <div class="trust-box">
-          <h4>3. Editorial Independence</h4>
-          <p>Companies cannot pay to alter our ratings or hide drawbacks. Affiliate commissions fund our testing at zero extra cost to you.</p>
+          <div class="trust-icon">03</div>
+          <h4>Independent Ratings</h4>
+          <p>Partner commissions help fund our research at zero extra cost to you and never buy higher rankings or hide limitations.</p>
         </div>
       </div>
     </div>
@@ -456,20 +759,20 @@
       <div class="footer-grid">
         <div>
           <h4>Digital Store Marketing</h4>
-          <p>Independent software reviews, digital marketing guides, and verified SaaS deals for creators and businesses worldwide.</p>
+          <p>Curated SaaS, AI, cloud hosting, and privacy tool comparisons built for global creators, freelancers, and growing teams.</p>
         </div>
         <div>
-          <h4>Categories</h4>
+          <h4>Directory Sections</h4>
           <ul>
-            <li><a href="#tools">Web Hosting &amp; Domains</a></li>
-            <li><a href="#tools">AI Writing &amp; Productivity</a></li>
-            <li><a href="#tools">Email &amp; Funnel Builders</a></li>
-            <li><a href="#compare">Software Comparisons</a></li>
+            <li><a href="#finder">Tool Finder</a></li>
+            <li><a href="#compare">Side-by-Side Table</a></li>
+            <li><a href="#standards">Review Standards</a></li>
+            <li><a href="#disclosure">Affiliate Disclosure</a></li>
           </ul>
         </div>
         <div>
-          <h4>Full Affiliate &amp; Privacy Policy</h4>
-          <p>DigitalStoreMarketing.com participates in global software and SaaS affiliate programs. Links marked with <code>rel="sponsored"</code> may generate a referral commission if you sign up or purchase.</p>
+          <h4>Affiliate &amp; Privacy Disclosure</h4>
+          <p>DigitalStoreMarketing.com participates in global SaaS and software affiliate programs. When you click partner links and subscribe, we may earn a commission at no extra cost to you.</p>
         </div>
       </div>
       <div class="copyright">
@@ -479,18 +782,85 @@
   </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#product-grid .card');
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+    const pricingSelect = document.getElementById('pricingSelect');
+    const sortSelect = document.getElementById('sortSelect');
+    const chips = document.querySelectorAll('.chip');
+    const toolGrid = document.getElementById('toolGrid');
+    const cards = Array.from(toolGrid.querySelectorAll('.card'));
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+    const resetBtn = document.getElementById('resetBtn');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+    const freePlansJump = document.getElementById('freePlansJump');
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
-        });
+    let activeTag = 'all';
+
+    function filterAndSort() {
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value;
+      const pricing = pricingSelect.value;
+      const sort = sortSelect.value;
+
+      const sorted = [...cards].sort((a, b) => {
+        if (sort === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+        if (sort === 'rating-desc') return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+        return parseInt(a.dataset.featured, 10) - parseInt(b.dataset.featured, 10);
       });
+
+      let visible = 0;
+      sorted.forEach(card => {
+        toolGrid.appendChild(card);
+        const text = card.textContent.toLowerCase();
+        const cardTags = card.dataset.tags.split(' ');
+        const matchSearch = !query || text.includes(query);
+        const matchCategory = category === 'all' || card.dataset.category === category;
+        const matchPricing = pricing === 'all' || card.dataset.pricing === pricing;
+        const matchTag = activeTag === 'all' || cardTags.includes(activeTag);
+
+        if (matchSearch && matchCategory && matchPricing && matchTag) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      resultsCount.textContent = `Showing ${visible} of ${cards.length} curated tools`;
+      emptyState.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    function resetAll() {
+      searchInput.value = '';
+      categorySelect.value = 'all';
+      pricingSelect.value = 'all';
+      sortSelect.value = 'featured';
+      activeTag = 'all';
+      chips.forEach(c => c.classList.toggle('active', c.dataset.tag === 'all'));
+      filterAndSort();
+    }
+
+    searchInput.addEventListener('input', filterAndSort);
+    categorySelect.addEventListener('change', filterAndSort);
+    pricingSelect.addEventListener('change', filterAndSort);
+    sortSelect.addEventListener('change', filterAndSort);
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeTag = chip.dataset.tag;
+        filterAndSort();
+      });
+    });
+
+    resetBtn.addEventListener('click', resetAll);
+    emptyResetBtn.addEventListener('click', resetAll);
+
+    freePlansJump.addEventListener('click', () => {
+      pricingSelect.value = 'free';
+      filterAndSort();
     });
   </script>
 </body>
