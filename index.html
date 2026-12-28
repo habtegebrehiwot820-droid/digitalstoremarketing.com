@@ -675,21 +675,151 @@
       filterAndSort();
     });
   </script>
-  <script>
-    fetch('tools.json')
-      .then(r => r.json())
-      .then(items => {
-        document.getElementById('comparisonBody').innerHTML = items.map(t =>
-          `<tr>
-            <td><strong>${t.name}</strong></td>
-            <td>${t.category}</td>
-            <td>${t.trial}</td>
-            <td>$${t.price} / mo</td>
-            <td><a href="${t.link}" rel="nofollow sponsored noopener" target="_blank" style="color: var(--primary); font-weight: 700;">Visit →</a></td>
-          </tr>`
-        ).join('');
-      });
-  </script>
+<script>
+  const CAT_LABELS = {
+    funnels: 'Funnels & Email',
+    hosting: 'Web Hosting',
+    security: 'Security & VPN',
+    ai: 'AI & Productivity',
+    seo: 'SEO & Growth'
+  };
+
+  let allTools = [];
+  let activePill = 'all';
+
+  const toolGrid = document.getElementById('toolGrid');
+  const comparisonBody = document.getElementById('comparisonBody');
+  const emptyState = document.getElementById('emptyState');
+  const searchInput = document.getElementById('searchInput');
+  const categorySelect = document.getElementById('categorySelect');
+  const pricingSelect = document.getElementById('pricingSelect');
+  const sortSelect = document.getElementById('sortSelect');
+  const resultCount = document.getElementById('resultCount');
+
+  function renderApp() {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const selectedCat = categorySelect ? categorySelect.value : 'all';
+    const selectedPricing = pricingSelect ? pricingSelect.value : 'all';
+    const sortBy = sortSelect ? sortSelect.value : 'featured';
+
+    let filtered = allTools.filter(tool => {
+      const matchesCat = selectedCat === 'all' || tool.cat === selectedCat;
+      const matchesPricing = selectedPricing === 'all' || tool.model === selectedPricing;
+      const matchesPill =
+        activePill === 'all' ||
+        tool.model === activePill ||
+        (tool.tags && tool.tags.includes(activePill));
+      const haystack = `${tool.name} ${tool.for} ${tool.desc} ${CAT_LABELS[tool.cat] || ''}`.toLowerCase();
+      const matchesSearch = !query || haystack.includes(query);
+      return matchesCat && matchesPricing && matchesPill && matchesSearch;
+    });
+
+    if (sortBy === 'rating') {
+      filtered.sort((a, b) => b.rating - a.rating);
+    }
+
+    if (resultCount) {
+      resultCount.textContent = `Showing ${filtered.length} of ${allTools.length} curated tools`;
+    }
+
+    if (filtered.length === 0) {
+      toolGrid.innerHTML = '';
+      if (comparisonBody) comparisonBody.innerHTML = '';
+      if (emptyState) emptyState.style.display = 'block';
+      return;
+    }
+
+    if (emptyState) emptyState.style.display = 'none';
+
+    // 1. Render Cards into #toolGrid
+    toolGrid.innerHTML = filtered.map((tool, index) => `
+      <article class="card ${tool.ribbon ? 'featured' : ''}">
+        ${tool.ribbon ? `<span class="ribbon">${tool.ribbon}</span>` : ''}
+        <div>
+          <div class="card-top">
+            <div class="badges">
+              <span class="tag">${CAT_LABELS[tool.cat] || tool.cat}</span>
+              ${tool.model === 'free' ? `<span class="tag tag-free">${tool.priceLabel}</span>` : ''}
+            </div>
+            <span class="rating">★ ${tool.rating.toFixed(1)} / 5</span>
+          </div>
+          <h3>${tool.name}</h3>
+          <div class="best-for">Best for: ${tool.for}</div>
+          <p>${tool.desc}</p>
+          <ul class="pros">
+            ${tool.pros.map(pro => `<li>${pro}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">Pricing Tier<strong>${tool.priceLabel}</strong></div>
+          <a href="${tool.url}" target="_blank" rel="nofollow sponsored noopener" class="btn ${index === 0 ? 'btn-accent' : ''}">
+            Visit Site →
+          </a>
+        </div>
+      </article>
+    `).join('');
+
+    // 2. Render Table Rows matching your 5 columns: Platform | Category | Free Plan / Trial | Starting Price | Action
+    if (comparisonBody) {
+      comparisonBody.innerHTML = filtered.map(tool => `
+        <tr>
+          <td><strong>${tool.name}</strong></td>
+          <td>${CAT_LABELS[tool.cat] || tool.cat}</td>
+          <td>${tool.model === 'free' ? 'Free Forever' : tool.model === 'trial' ? 'Free Trial' : 'Paid Plans'}</td>
+          <td><strong>${tool.priceLabel}</strong></td>
+          <td>
+            <a href="${tool.url}" target="_blank" rel="nofollow sponsored noopener" class="btn">
+              Visit →
+            </a>
+          </td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  // Filter & Search Listeners
+  if (searchInput) searchInput.addEventListener('input', renderApp);
+  if (categorySelect) categorySelect.addEventListener('change', renderApp);
+  if (pricingSelect) pricingSelect.addEventListener('change', renderApp);
+  if (sortSelect) sortSelect.addEventListener('change', renderApp);
+
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activePill = pill.dataset.tag || pill.dataset.filter || 'all';
+      renderApp();
+    });
+  });
+
+  function resetAll() {
+    activePill = 'all';
+    if (searchInput) searchInput.value = '';
+    if (categorySelect) categorySelect.value = 'all';
+    if (pricingSelect) pricingSelect.value = 'all';
+    if (sortSelect) sortSelect.value = 'featured';
+    document.querySelectorAll('.pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+    renderApp();
+  }
+
+  document.getElementById('resetBtn')?.addEventListener('click', resetAll);
+  document.getElementById('emptyResetBtn')?.addEventListener('click', resetAll);
+
+  // Load tools.json
+  fetch('./tools.json')
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then(data => {
+      allTools = data;
+      renderApp();
+    })
+    .catch(err => {
+      console.error('Failed to load tools.json:', err);
+      toolGrid.innerHTML = `<p style="color:#dc2626;">Error loading tools.json (${err.message})</p>`;
+    });
+</script>
 </body>
 </html>
 
