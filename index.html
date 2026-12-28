@@ -690,14 +690,14 @@
               <td>Cloud &amp; Web Hosting</td>
               <td>30-Day Money-Back Guarantee</td>
               <td>$2.99 / mo</td>
-              <td><a href="https://YOUR-AFFILIATE-LINK-HOSTINGER.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
+              <td><a href="https://hostinger.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
             </tr>
             <tr>
               <td><strong>NordVPN</strong></td>
               <td>Security &amp; Privacy (VPN)</td>
               <td>30-Day Money-Back Guarantee</td>
               <td>$3.39 / mo</td>
-              <td><a href="https://YOUR-AFFILIATE-LINK-NORDVPN.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
+              <td><a href="https://nordvpn.com" target="_blank" rel="nofollow sponsored noopener" style="color: var(--primary); font-weight: 700;">Visit Site →</a></td>
             </tr>
             <tr>
               <td><strong>monday.com</strong></td>
@@ -863,5 +863,21 @@
       filterAndSort();
     });
   </script>
+  <script>
+    fetch('tools.json')
+      .then(r => r.json())
+      .then(items => {
+        document.getElementById('comparisonBody').innerHTML = items.map(t =>
+          `<tr>
+            <td><strong>${t.name}</strong></td>
+            <td>${t.category}</td>
+            <td>${t.trial}</td>
+            <td>$${t.price} / mo</td>
+            <td><a href="${t.link}" rel="nofollow sponsored noopener" target="_blank" style="color: var(--primary); font-weight: 700;">Visit →</a></td>
+          </tr>`
+        ).join('');
+      });
+  </script>
 </body>
 </html>
+
