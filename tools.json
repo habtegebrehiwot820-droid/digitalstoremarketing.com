@@ -1,22 +1,15 @@
 [
   {
-    "id": "tool-1",
-    "name": "Example Funnel App",
-    "category": "funnels",
-    "categoryLabel": "Funnels & Email",
-    "pricingModel": "free",
+    "name": "Systeme.io",
+    "cat": "funnels",
+    "model": "free",
     "priceLabel": "Free Forever",
-    "priceDisplay": "$0 / mo",
-    "priceNumeric": 0,
     "rating": 4.9,
-    "featuredOrder": 1,
     "ribbon": "Top Pick",
-    "tags": ["free", "beginners"],
-    "bestFor": "Solo creators",
-    "summary": "All-in-one marketing and course builder.",
-    "pros": ["Up to 2,000 contacts", "Unlimited emails"],
-    "ctaText": "Start Free →",
-    "ctaStyle": "accent",
-    "url": "https://example.com"
+    "tags": ["free", "beginners", "agencies"],
+    "for": "Solo creators & digital products",
+    "desc": "All-in-one marketing, funnel, email, and course platform.",
+    "pros": ["Free tier up to 2,000 contacts", "Unlimited email sends", "Zero transaction fees"],
+    "url": "https://systeme.io"
   }
 ]
