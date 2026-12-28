@@ -591,255 +591,178 @@
         &copy; 2026 Digital Store Marketing (digitalstoremarketing.com). All rights reserved.
       </div>
     </div>
-  </footer>
+    </footer>
 
   <script>
+    const CAT_LABELS = {
+      funnels: 'Funnels & Email',
+      hosting: 'Web Hosting',
+      security: 'Security & VPN',
+      ai: 'AI & Productivity',
+      seo: 'SEO & Growth'
+    };
+
+    let allTools = [];
+    let activeTag = 'all';
+
+    const toolGrid = document.getElementById('toolGrid');
+    const comparisonBody = document.getElementById('comparisonBody');
+    const emptyState = document.getElementById('emptyState');
     const searchInput = document.getElementById('searchInput');
     const categorySelect = document.getElementById('categorySelect');
     const pricingSelect = document.getElementById('pricingSelect');
     const sortSelect = document.getElementById('sortSelect');
-    const chips = document.querySelectorAll('.chip');
-    const toolGrid = document.getElementById('toolGrid');
-    const cards = Array.from(toolGrid.querySelectorAll('.card'));
     const resultsCount = document.getElementById('resultsCount');
-    const emptyState = document.getElementById('emptyState');
-    const resetBtn = document.getElementById('resetBtn');
-    const emptyResetBtn = document.getElementById('emptyResetBtn');
-    const freePlansJump = document.getElementById('freePlansJump');
+    const chips = document.querySelectorAll('.chip');
 
-    let activeTag = 'all';
-
-    function filterAndSort() {
-      const query = searchInput.value.trim().toLowerCase();
-      const category = categorySelect.value;
-      const pricing = pricingSelect.value;
-      const sort = sortSelect.value;
-
-      const sorted = [...cards].sort((a, b) => {
-        if (sort === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
-        if (sort === 'rating-desc') return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
-        return parseInt(a.dataset.featured, 10) - parseInt(b.dataset.featured, 10);
-      });
-
-      let visible = 0;
-      sorted.forEach(card => {
-        toolGrid.appendChild(card);
-        const text = card.textContent.toLowerCase();
-        const cardTags = card.dataset.tags.split(' ');
-        const matchSearch = !query || text.includes(query);
-        const matchCategory = category === 'all' || card.dataset.category === category;
-        const matchPricing = pricing === 'all' || card.dataset.pricing === pricing;
-        const matchTag = activeTag === 'all' || cardTags.includes(activeTag);
-
-        if (matchSearch && matchCategory && matchPricing && matchTag) {
-          card.style.display = 'flex';
-          visible++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      resultsCount.textContent = `Showing ${visible} of ${cards.length} curated tools`;
-      emptyState.style.display = visible === 0 ? 'block' : 'none';
+    function normalize(t) {
+      const cat = t.cat || t.category || 'ai';
+      return {
+        name: t.name || 'Unnamed Tool',
+        cat,
+        catLabel: t.categoryLabel || CAT_LABELS[cat] || cat,
+        model: t.model || t.pricingModel || 'paid',
+        priceLabel: t.priceLabel || t.priceDisplay || 'Paid Plans',
+        priceNum: typeof t.priceNumeric === 'number' ? t.priceNumeric : 999,
+        rating: Number(t.rating) || 4.8,
+        ribbon: t.ribbon || '',
+        tags: Array.isArray(t.tags) ? t.tags : [],
+        bestFor: t.for || t.bestFor || '',
+        desc: t.desc || t.summary || '',
+        pros: Array.isArray(t.pros) ? t.pros : [],
+        url: t.url || '#'
+      };
     }
 
-    function resetAll() {
-      searchInput.value = '';
-      categorySelect.value = 'all';
-      pricingSelect.value = 'all';
-      sortSelect.value = 'featured';
-      activeTag = 'all';
-      chips.forEach(c => c.classList.toggle('active', c.dataset.tag === 'all'));
-      filterAndSort();
+    function renderApp() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const selectedCat = categorySelect ? categorySelect.value : 'all';
+      const selectedPricing = pricingSelect ? pricingSelect.value : 'all';
+      const sortBy = sortSelect ? sortSelect.value : 'featured';
+
+      let filtered = allTools.map(normalize).filter(tool => {
+        const matchesCat = selectedCat === 'all' || tool.cat === selectedCat;
+        const matchesPricing = selectedPricing === 'all' || tool.model === selectedPricing;
+        const matchesTag =
+          activeTag === 'all' ||
+          tool.model === activeTag ||
+          tool.tags.includes(activeTag);
+        const haystack = `${tool.name} ${tool.bestFor} ${tool.desc} ${tool.catLabel}`.toLowerCase();
+        const matchesSearch = !query || haystack.includes(query);
+        return matchesCat && matchesPricing && matchesTag && matchesSearch;
+      });
+
+      if (sortBy === 'rating-desc' || sortBy === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sortBy === 'price-asc' || sortBy === 'price') {
+        filtered.sort((a, b) => a.priceNum - b.priceNum);
+      }
+
+      if (resultsCount) {
+        resultsCount.textContent = `Showing ${filtered.length} of ${allTools.length} curated tools`;
+      }
+
+      if (filtered.length === 0) {
+        if (toolGrid) toolGrid.innerHTML = '';
+        if (comparisonBody) comparisonBody.innerHTML = '';
+        if (emptyState) emptyState.style.display = 'block';
+        return;
+      }
+
+      if (emptyState) emptyState.style.display = 'none';
+
+      if (toolGrid) {
+        toolGrid.innerHTML = filtered.map((tool, index) => `
+          <article class="card ${tool.ribbon ? 'featured' : ''}">
+            ${tool.ribbon ? `<span class="ribbon">${tool.ribbon}</span>` : ''}
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="tag">${tool.catLabel}</span>
+                  ${tool.model === 'free' ? `<span class="tag tag-free">${tool.priceLabel}</span>` : ''}
+                </div>
+                <span class="rating">★ ${tool.rating.toFixed(1)} / 5</span>
+              </div>
+              <h3>${tool.name}</h3>
+              <div class="best-for">Best for: ${tool.bestFor}</div>
+              <p>${tool.desc}</p>
+              <ul class="pros">
+                ${tool.pros.map(pro => `<li>${pro}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price">Pricing Tier<strong>${tool.priceLabel}</strong></div>
+              <a href="${tool.url}" target="_blank" rel="nofollow sponsored noopener" class="btn ${index === 0 ? 'btn-accent' : ''}">
+                Visit Site →
+              </a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      if (comparisonBody) {
+        comparisonBody.innerHTML = filtered.map(tool => `
+          <tr>
+            <td><strong>${tool.name}</strong></td>
+            <td>${tool.catLabel}</td>
+            <td>${tool.model === 'free' ? 'Free Forever' : tool.model === 'trial' ? 'Free Trial' : 'Paid Plans'}</td>
+            <td><strong>${tool.priceLabel}</strong></td>
+            <td>
+              <a href="${tool.url}" target="_blank" rel="nofollow sponsored noopener" class="btn">
+                Visit →
+              </a>
+            </td>
+          </tr>
+        `).join('');
+      }
     }
 
-    searchInput.addEventListener('input', filterAndSort);
-    categorySelect.addEventListener('change', filterAndSort);
-    pricingSelect.addEventListener('change', filterAndSort);
-    sortSelect.addEventListener('change', filterAndSort);
+    if (searchInput) searchInput.addEventListener('input', renderApp);
+    if (categorySelect) categorySelect.addEventListener('change', renderApp);
+    if (pricingSelect) pricingSelect.addEventListener('change', renderApp);
+    if (sortSelect) sortSelect.addEventListener('change', renderApp);
 
     chips.forEach(chip => {
       chip.addEventListener('click', () => {
         chips.forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
-        activeTag = chip.dataset.tag;
-        filterAndSort();
+        activeTag = chip.dataset.tag || 'all';
+        renderApp();
       });
     });
 
-    resetBtn.addEventListener('click', resetAll);
-    emptyResetBtn.addEventListener('click', resetAll);
+    function resetAll() {
+      activeTag = 'all';
+      if (searchInput) searchInput.value = '';
+      if (categorySelect) categorySelect.value = 'all';
+      if (pricingSelect) pricingSelect.value = 'all';
+      if (sortSelect) sortSelect.value = 'featured';
+      chips.forEach(c => c.classList.toggle('active', c.dataset.tag === 'all'));
+      renderApp();
+    }
 
-    freePlansJump.addEventListener('click', () => {
-      pricingSelect.value = 'free';
-      filterAndSort();
+    document.getElementById('resetBtn')?.addEventListener('click', resetAll);
+    document.getElementById('emptyResetBtn')?.addEventListener('click', resetAll);
+    document.getElementById('freePlansJump')?.addEventListener('click', () => {
+      if (pricingSelect) pricingSelect.value = 'free';
+      renderApp();
     });
+
+    fetch('./tools.json')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        allTools = Array.isArray(data) ? data : (data.tools || []);
+        renderApp();
+      })
+      .catch(err => {
+        console.error('Failed to load tools.json:', err);
+        if (toolGrid) {
+          toolGrid.innerHTML = `<p style="color:#dc2626;">Error loading tools.json (${err.message})</p>`;
+        }
+      });
   </script>
-<script>
-  const CAT_LABELS = {
-    funnels: 'Funnels & Email',
-    hosting: 'Web Hosting',
-    security: 'Security & VPN',
-    ai: 'AI & Productivity',
-    seo: 'SEO & Growth'
-  };
-
-  let allTools = [];
-  let activePill = 'all';
-
-  const toolGrid = document.getElementById('toolGrid');
-  const comparisonBody = document.getElementById('comparisonBody');
-  const emptyState = document.getElementById('emptyState');
-  const searchInput = document.getElementById('searchInput');
-  const categorySelect = document.getElementById('categorySelect');
-  const pricingSelect = document.getElementById('pricingSelect');
-  const sortSelect = document.getElementById('sortSelect');
-  const resultCount = document.getElementById('resultCount');
-
-  function normalize(t) {
-    const cat = t.cat || t.category || 'ai';
-    return {
-      name: t.name || 'Unnamed Tool',
-      cat,
-      catLabel: t.categoryLabel || CAT_LABELS[cat] || cat,
-      model: t.model || t.pricingModel || 'paid',
-      priceLabel: t.priceLabel || t.priceDisplay || 'Paid Plans',
-      priceNum: typeof t.priceNumeric === 'number' ? t.priceNumeric : 999,
-      rating: Number(t.rating) || 4.8,
-      ribbon: t.ribbon || '',
-      tags: Array.isArray(t.tags) ? t.tags : [],
-      bestFor: t.for || t.bestFor || '',
-      desc: t.desc || t.summary || '',
-      pros: Array.isArray(t.pros) ? t.pros : [],
-      url: t.url || '#'
-    };
-  }
-
-  function renderApp() {
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-    const selectedCat = categorySelect ? categorySelect.value : 'all';
-    const selectedPricing = pricingSelect ? pricingSelect.value : 'all';
-    const sortBy = sortSelect ? sortSelect.value : 'featured';
-
-    let filtered = allTools.map(normalize).filter(tool => {
-      const matchesCat = selectedCat === 'all' || tool.cat === selectedCat;
-      const matchesPricing = selectedPricing === 'all' || tool.model === selectedPricing;
-      const matchesPill =
-        activePill === 'all' ||
-        tool.model === activePill ||
-        tool.tags.includes(activePill);
-      const haystack = `${tool.name} ${tool.bestFor} ${tool.desc} ${tool.catLabel}`.toLowerCase();
-      const matchesSearch = !query || haystack.includes(query);
-      return matchesCat && matchesPricing && matchesPill && matchesSearch;
-    });
-
-    if (sortBy === 'rating') {
-      filtered.sort((a, b) => b.rating - a.rating);
-    } else if (sortBy === 'price') {
-      filtered.sort((a, b) => a.priceNum - b.priceNum);
-    }
-
-    if (resultCount) {
-      resultCount.textContent = `Showing ${filtered.length} of ${allTools.length} curated tools`;
-    }
-
-    if (filtered.length === 0) {
-      if (toolGrid) toolGrid.innerHTML = '';
-      if (comparisonBody) comparisonBody.innerHTML = '';
-      if (emptyState) emptyState.style.display = 'block';
-      return;
-    }
-
-    if (emptyState) emptyState.style.display = 'none';
-
-    if (toolGrid) {
-      toolGrid.innerHTML = filtered.map((tool, index) => `
-        <article class="card ${tool.ribbon ? 'featured' : ''}">
-          ${tool.ribbon ? `<span class="ribbon">${tool.ribbon}</span>` : ''}
-          <div>
-            <div class="card-top">
-              <div class="badges">
-                <span class="tag">${tool.catLabel}</span>
-                ${tool.model === 'free' ? `<span class="tag tag-free">${tool.priceLabel}</span>` : ''}
-              </div>
-              <span class="rating">★ ${tool.rating.toFixed(1)} / 5</span>
-            </div>
-            <h3>${tool.name}</h3>
-            <div class="best-for">Best for: ${tool.bestFor}</div>
-            <p>${tool.desc}</p>
-            <ul class="pros">
-              ${tool.pros.map(pro => `<li>${pro}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="card-footer">
-            <div class="price">Pricing Tier<strong>${tool.priceLabel}</strong></div>
-            <a href="${tool.url}" target="_blank" rel="nofollow sponsored noopener" class="btn ${index === 0 ? 'btn-accent' : ''}">
-              Visit Site →
-            </a>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    if (comparisonBody) {
-      comparisonBody.innerHTML = filtered.map(tool => `
-        <tr>
-          <td><strong>${tool.name}</strong></td>
-          <td>${tool.catLabel}</td>
-          <td>${tool.model === 'free' ? 'Free Forever' : tool.model === 'trial' ? 'Free Trial' : 'Paid Plans'}</td>
-          <td><strong>${tool.priceLabel}</strong></td>
-          <td>
-            <a href="${tool.url}" target="_blank" rel="nofollow sponsored noopener" class="btn">
-              Visit →
-            </a>
-          </td>
-        </tr>
-      `).join('');
-    }
-  }
-
-  if (searchInput) searchInput.addEventListener('input', renderApp);
-  if (categorySelect) categorySelect.addEventListener('change', renderApp);
-  if (pricingSelect) pricingSelect.addEventListener('change', renderApp);
-  if (sortSelect) sortSelect.addEventListener('change', renderApp);
-
-  document.querySelectorAll('.pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      activePill = pill.dataset.tag || pill.dataset.filter || 'all';
-      renderApp();
-    });
-  });
-
-  function resetAll() {
-    activePill = 'all';
-    if (searchInput) searchInput.value = '';
-    if (categorySelect) categorySelect.value = 'all';
-    if (pricingSelect) pricingSelect.value = 'all';
-    if (sortSelect) sortSelect.value = 'featured';
-    document.querySelectorAll('.pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
-    renderApp();
-  }
-
-  document.getElementById('resetBtn')?.addEventListener('click', resetAll);
-  document.getElementById('emptyResetBtn')?.addEventListener('click', resetAll);
-
-  fetch('./tools.json')
-    .then(res => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
-    .then(data => {
-      allTools = Array.isArray(data) ? data : (data.tools || []);
-      renderApp();
-    })
-    .catch(err => {
-      console.error('Failed to load tools.json:', err);
-      if (toolGrid) {
-        toolGrid.innerHTML = `<p style="color:#dc2626;">Error loading tools.json (${err.message})</p>`;
-      }
-    });
-</script>
 </body>
 </html>
