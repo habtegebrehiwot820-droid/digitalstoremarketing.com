@@ -1,44 +1,22 @@
 [
   {
-    "name": "Systeme.io",
-    "category": "Funnels & Email Marketing",
-    "price": 0,
-    "trial": "Free Forever (2,000 contacts)",
-    "link": "https://systeme.io/?sa=sa01920313660d61ff7e49b8acff6342184e04a2a2"
-  },
-  {
-    "name": "Hostinger",
-    "category": "Cloud & Web Hosting",
-    "price": 2.99,
-    "trial": "30-Day Money-Back Guarantee",
-    "link": "https://hostinger.com"
-  },
-  {
-    "name": "NordVPN",
-    "category": "Security & Privacy (VPN)",
-    "price": 3.39,
-    "trial": "30-Day Money-Back Guarantee",
-    "link": "https://nordvpn.com"
-  },
-  {
-    "name": "monday.com",
-    "category": "AI Builders & Productivity",
-    "price": 0,
-    "trial": "Free Forever (Up to 2 seats)",
-    "link": "https://monday.com"
-  },
-  {
-    "name": "AdCreative.ai",
-    "category": "AI Builders & Productivity",
-    "price": 20,
-    "trial": "Free Trial Available",
-    "link": "https://adcreative.ai"
-  },
-  {
-    "name": "Surfer",
-    "category": "SEO & Growth",
-    "price": 79,
-    "trial": "7-Day Money-Back Guarantee",
-    "link": "https://surferseo.com"
+    "id": "tool-1",
+    "name": "Example Funnel App",
+    "category": "funnels",
+    "categoryLabel": "Funnels & Email",
+    "pricingModel": "free",
+    "priceLabel": "Free Forever",
+    "priceDisplay": "$0 / mo",
+    "priceNumeric": 0,
+    "rating": 4.9,
+    "featuredOrder": 1,
+    "ribbon": "Top Pick",
+    "tags": ["free", "beginners"],
+    "bestFor": "Solo creators",
+    "summary": "All-in-one marketing and course builder.",
+    "pros": ["Up to 2,000 contacts", "Unlimited emails"],
+    "ctaText": "Start Free →",
+    "ctaStyle": "accent",
+    "url": "https://example.com"
   }
 ]
