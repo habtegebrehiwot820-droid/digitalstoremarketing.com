@@ -63,5 +63,22 @@
     "desc": "All-in-one AI-ready SEO platform with rank tracking, AI search visibility, backlink analysis, and automated site audits.",
     "pros": ["14-day free trial (no credit card required)", "Tracks Google rankings & AI answers (ChatGPT/Gemini)", "130-point technical website audit & competitor research"],
     "url": "https://seranking.com/?ga=5389385&source=link"
+  },
+    {
+    "name": "Vultr",
+    "cat": "hosting",
+    "model": "budget",
+    "priceLabel": "From $2.50 / mo",
+    "rating": 4.8,
+    "ribbon": "Top Cloud Pick",
+    "tags": ["agencies", "beginners"],
+    "for": "Developers, AI apps & global cloud hosting",
+    "desc": "High-performance global cloud compute, GPU servers, and managed Kubernetes across 32 worldwide data center locations.",
+    "pros": [
+      "Free promotional cloud credits for new accounts",
+      "32 global data center locations with instant deployment",
+      "Affordable cloud compute starting from $2.50 / mo"
+    ],
+    "url": "https://www.vultr.com/?ref=9945353"
   }
 ]
