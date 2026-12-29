@@ -37,5 +37,18 @@
     "desc": "Zero-knowledge password manager and passkey vault with autosave, autofill, and data breach scanning.",
     "pros": ["Free forever personal plan", "Encrypted password sharing", "Works across all browsers & devices"],
     "url": " https://go.nordpass.io/aff_c?offer_id=488&aff_id=164817&url_id=9356"
+  },
+    {
+    "name": "TrendSuite",
+    "cat": "ai",
+    "model": "free",
+    "priceLabel": "Free Plan ($0)",
+    "rating": 4.8,
+    "ribbon": "AI Marketing Engine",
+    "tags": ["free", "beginners", "agencies"],
+    "for": "Small businesses, creators & agencies",
+    "desc": "Reads your website URL to build a brand profile and generates on-brand social posts, carousels, and videos automatically.",
+    "pros": ["Free plan with no credit card required", "Auto-generates brand voice from your URL", "Schedules to Instagram, Facebook, TikTok & Threads"],
+    "url": "https://www.trendsuite.ai/?ref=HQH27J6R"
   }
 ]
