@@ -496,9 +496,11 @@
     </div>
   </section>
 
-  <!-- Interactive Smart Matcher Bar -->
-  <div class="container" id="finder">
-    <div class="matcher-card">
+  <!-- Interactive Smart Matcher Bar & Tool Grid -->
+  <div class="finder-layout" id="finder">
+    
+    <!-- Left Vertical Filter Sidebar -->
+    <aside class="matcher-card finder-sidebar">
       <div class="matcher-top">
         <div class="input-group">
           <label for="searchInput">Search Software, Feature, or Use Case</label>
@@ -544,11 +546,23 @@
           <button type="button" class="chip" data-tag="remote">Remote Work &amp; Privacy</button>
         </div>
         <div class="results-meta">
-          <span id="resultsCount">Showing 6 of 6 curated tools</span>
+          <span id="resultsCount">Showing 4 of 4 curated tools</span>
           <button type="button" class="reset-btn" id="resetBtn">Reset</button>
         </div>
       </div>
-    </div>
+    </aside>
+
+    <!-- Right Column: Tool Cards -->
+    <main>
+      <div class="grid" id="toolGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        <h3>No tools match those exact filters</h3>
+        <p>Try clearing your search term or switching back to "All Categories" to view all curated platforms.</p>
+        <button type="button" class="btn" id="emptyResetBtn">Reset All Filters</button>
+      </div>
+    </main>
+
   </div>
 
   <!-- Tool Grid -->
