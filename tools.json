@@ -80,5 +80,22 @@
       "Affordable cloud compute starting from $2.50 / mo"
     ],
     "url": "https://www.vultr.com/?ref=9945353"
+  },
+    {
+    "name": "Mangools (KWFinder)",
+    "cat": "seo",
+    "model": "trial",
+    "priceLabel": "From $29.90 / mo",
+    "rating": 4.8,
+    "ribbon": "Best for Beginners",
+    "tags": ["beginners", "agencies"],
+    "for": "Bloggers, niche sites & SEO beginners",
+    "desc": "Beginner-friendly 5-in-1 SEO suite featuring KWFinder keyword research, SERPWatcher rank tracking, and LinkMiner backlink analysis.",
+    "pros": [
+      "10-day free trial with no credit card required",
+      "Includes KWFinder, SERPChecker, SERPWatcher & LinkMiner",
+      "Simple interface with free browser extension & SEO tools"
+    ],
+    "url": "https://mangools.com#a6b34049d6aee08e6efe55586"
   }
 ]
