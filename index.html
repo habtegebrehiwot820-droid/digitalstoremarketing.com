@@ -6,6 +6,40 @@
   <title>Digital Store Marketing | Curated SaaS, AI &amp; Cloud Software Aggregator</title>
   <meta name="description" content="Filter and compare the best SaaS, AI, web hosting, and security tools by budget, free plan, and business goal. Independent reviews for global creators and teams." />
   <style>
+    /* Keep all your existing CSS rules here... */
+
+    /* Paste this right BEFORE </style> */
+    .finder-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .finder-sidebar {
+      position: sticky;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .finder-sidebar input,
+    .finder-sidebar select {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 900px) {
+      .finder-layout {
+        grid-template-columns: 1fr;
+      }
+      .finder-sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
     :root {
       --primary: #1d4ed8;
       --primary-dark: #1e3a8a;
