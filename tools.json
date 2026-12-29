@@ -10,6 +10,32 @@
     "for": "Solo creators & digital products",
     "desc": "All-in-one marketing, funnel, email, and course platform.",
     "pros": ["Free up to 2,000 contacts", "Unlimited email sends", "Zero transaction fees"],
-    "url": "https://systeme.io"
+    "url": "https://systeme.io/?sa=sa01920313660d61ff7e49b8acff6342184e04a2a2"
+  },
+  {
+    "name": "NordVPN",
+    "cat": "security",
+    "model": "budget",
+    "priceLabel": "From $3.09 / mo",
+    "rating": 4.8,
+    "ribbon": "Top Security Pick",
+    "tags": ["privacy", "agencies"],
+    "for": "Remote teams & online privacy",
+    "desc": "High-speed encrypted VPN with Threat Protection, dedicated IPs, and Meshnet for secure remote work.",
+    "pros": ["30-day money-back guarantee", "Blocks trackers & malware", "Protects up to 10 devices"],
+    "url": "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=164817&url_id=902"
+  },
+  {
+    "name": "NordPass",
+    "cat": "security",
+    "model": "free",
+    "priceLabel": "Free Forever",
+    "rating": 4.7,
+    "ribbon": "Best Password Manager",
+    "tags": ["free", "beginners", "privacy"],
+    "for": "Individuals & business teams",
+    "desc": "Zero-knowledge password manager and passkey vault with autosave, autofill, and data breach scanning.",
+    "pros": ["Free forever personal plan", "Encrypted password sharing", "Works across all browsers & devices"],
+    "url": " https://go.nordpass.io/aff_c?offer_id=488&aff_id=164817&url_id=9356"
   }
 ]
