@@ -50,5 +50,22 @@
     "desc": "Reads your website URL to build a brand profile and generates on-brand social posts, carousels, and videos automatically.",
     "pros": ["Free plan with no credit card required", "Auto-generates brand voice from your URL", "Schedules to Instagram, Facebook, TikTok & Threads"],
     "url": "https://www.trendsuite.ai/?ref=HQH27J6R"
+  },
+    {
+    "name": "SE Ranking",
+    "cat": "seo",
+    "model": "trial",
+    "priceLabel": "From $103.20 / mo",
+    "rating": 4.8,
+    "ribbon": "Top SEO Pick",
+    "tags": ["agencies"],
+    "for": "Agencies, SEO specialists & growing teams",
+    "desc": "All-in-one AI-ready SEO platform with rank tracking, AI search visibility, backlink analysis, and automated site audits.",
+    "pros": [
+      "14-day free trial (no credit card required)",
+      "Tracks Google rankings & AI answers (ChatGPT/Gemini)",
+      "130-point technical website audit & competitor research"
+    ],
+    "url"https://seranking.com/?ga=5389385&source=link"
   }
 ]
