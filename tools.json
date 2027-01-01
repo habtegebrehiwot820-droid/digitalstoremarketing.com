@@ -97,5 +97,18 @@
       "Simple interface with free browser extension & SEO tools"
     ],
     "url": "https://mangools.com#a6b34049d6aee08e6efe55586"
+  },
+    {
+    "name": "MailerLite",
+    "cat": "email",
+    "model": "freemium",
+    "priceLabel": "Free / From $10/mo",
+    "rating": 4.8,
+    "ribbon": "Best for Newsletters",
+    "tags": ["free", "beginners", "email"],
+    "for": "Creators, newsletters & small businesses",
+    "desc": "Intuitive email marketing, automation, landing pages, and digital product sales.",
+    "pros": ["Free up to 500 subscribers", "Drag & drop AI newsletter builder", "Built-in paid newsletters & digital products"],
+    "url": "https://www.mailerlite.com/?linkId=lp_170762&sourceId=habtegt&tenantId=mailerlite"
   }
 ]
